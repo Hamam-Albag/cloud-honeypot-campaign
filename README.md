@@ -20,6 +20,10 @@ This is my first cybersecurity project as a Bachelor of Cybersecurity student at
 - **AWS still got more of some things**, mainly Windows file sharing attacks (port 445, the DoublePulsar backdoor check) and the VoIP toll fraud operation.
 - **My Azure honeypot got used in a DDoS.** In week 1 attackers used it to bounce traffic at someone else (an SNMP reflection attack). I caught it, blocked it on both clouds and added outbound traffic alerts.
 
+| Azure, whole campaign | AWS, whole campaign |
+| --- | --- |
+| ![Azure attack counts by honeypot over the whole campaign](screenshots/azure/campaign-honeypot-attack-counts.png) | ![AWS attack counts by honeypot over the whole campaign](screenshots/aws/campaign-honeypot-attack-counts.png) |
+
 ## Setup
 
 I ran two identical T-Pot honeypots at the same time so the comparison is fair.
@@ -32,6 +36,22 @@ I ran two identical T-Pot honeypots at the same time so the comparison is fair.
 | Honeypot | T-Pot 24.04.1 (Hive install) | T-Pot 24.04.1 (Hive install) |
 | Ran | 21 Oct 16:21 to 18 Nov about 10pm | 22 Oct 10:32 to 18 Nov 22:00 (used as the end point) |
 | Paid with | Azure for Students credit | AWS Free plan credit |
+
+```mermaid
+flowchart LR
+    X((Attackers on the internet)) --> AZ
+    X --> AW
+    subgraph Azure [Azure, Australia East]
+        AZ[T-Pot honeypots + Suricata IDS] --> AK[Elasticsearch + Kibana]
+    end
+    subgraph AWS [AWS, ap-southeast-2]
+        AW[T-Pot honeypots + Suricata IDS] --> WK[Elasticsearch + Kibana]
+    end
+    ME[My PC] -. SSH keys and dashboard, my IP only .-> AK
+    ME -.-> WK
+    AZ -. outbound traffic alert .-> EM[Email alerts]
+    AW -.-> EM
+```
 
 The main question was whether attackers treat Azure and AWS IP ranges differently.
 
@@ -102,6 +122,10 @@ Azure's top attacker was a VPN exit in Germany with a clean reputation. It sent 
 On 26 Oct, ConPot (which pretends to be industrial equipment) started getting hundreds of thousands of SNMP requests. The traffic was 100% UDP to port 161 from home and business internet connections. One flow lasted 18.7 hours and my VM sent out about twice the bytes it received, with each reply about 14 times bigger than the request.
 
 That's an SNMP reflection attack. Attackers fake the victim's IP as the sender, my honeypot sends its bigger replies to the victim, and the victim gets flooded. I blocked UDP 161 on both clouds on 27 Oct. Looking back at the timestamps the flood had actually stopped by itself about 35 minutes before the block, so the block is there to stop it happening again. The lesson is that a honeypot can hurt other people if you only watch what comes in and not what goes out.
+
+| Azure outbound traffic during the reflection | Azure outbound traffic after the block |
+| --- | --- |
+| ![Azure network out during the SNMP reflection](screenshots/investigations/snmp-reflection-azure-network-out-before-block.png) | ![Azure network out after blocking UDP 161](screenshots/investigations/snmp-reflection-azure-network-out-after.png) |
 
 **The same scanners hit both clouds with the same count**
 

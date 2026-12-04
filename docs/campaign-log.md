@@ -50,25 +50,7 @@ Keep public IPs, passwords and keys OUT of this file if it goes on GitHub.
 
 ## Check-ins
 
-Copy this block for every check in. From week 3 these are weekly reports with the same window on both clouds.
-
-### Day __ (date)
-
-**Azure**
-- Total attacks so far:
-- Top 3 honeypots hit:
-- Top 3 source countries:
-- Top 3 usernames / passwords tried:
-- Anything new or odd:
-
-**AWS**
-- Total attacks so far:
-- Top 3 honeypots hit:
-- Top 3 source countries:
-- Top 3 usernames / passwords tried:
-- Anything new or odd:
-
-**Screenshots saved:** (list file names)
+From week 3 these are weekly reports with the same window on both clouds.
 
 ### Day 1 (22 Oct 2026, Azure only)
 
@@ -747,7 +729,6 @@ The campaign ended on 18 Nov with these still open. Leaving them here as things 
 - Who caused the Ciscoasa jump on Azure in week 4.
 - Look up 45.141.233.12 on GreyNoise and AbuseIPDB.
 
-- Always compare Azure and AWS over the exact same time window, not their own Day 1s.
 - Why does AWS get so much more SMB and database traffic? Maybe AWS IP ranges are on different scan lists.
 - Check which Suricata rules carry CVE tags so I don't count normal traffic as exploit attempts.
 - Build a Kibana table of the top payload hashes and decode the top 5.
@@ -755,13 +736,9 @@ The campaign ended on 18 Nov with these still open. Leaving them here as things 
 - Check other UDP services T-Pot exposes for reflection risk (look at top UDP destination ports in Kibana).
 - Check who caused AWS's second Honeytrap spike on 28 Oct.
 - Check which honeypot 23.94.174.242 hit on Azure (on AWS it was Sentrypeer).
-- Find out why ewsposter keeps restarting on AWS.
-- Compare top attacker networks (AS) between Azure and AWS.
 - Search 345gs5662d34 to see which botnet uses it.
 - Check what RDPHoneypot logged for 216.250.250.134 and its full network name.
 - Check the payloads behind the CVE-2018-13379 and CVE-2025-30208 alerts on AWS (add src_ip and http.url columns).
 - UDP bytes in vs out per port in Lens (623 IPMI and 69 TFTP are the ones to check).
-- What caused the AWS Honeytrap spike on 28 Oct.
 - Fix the 185.213.155.236 range and see when the AWS toll fraud started.
-- Find who caused the VNC wave on Azure in week 2.
 - Look up 136.144.199.59 (Signet B.V., 101,821 on Azure week 2) and Banatsync Srl.
